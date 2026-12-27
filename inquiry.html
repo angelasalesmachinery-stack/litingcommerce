@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Liting Commerce - Global Supply Chain Solutions</title>
+    <meta name="description" content="Liting Commerce - Professional global trading company. High-quality products, factory direct, worldwide shipping. Get a quote today."/>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #1a1a2e;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: #0f1629;
+            color: white;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #f0b429;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.75);
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: white;
+        }
+        .nav-links .btn-nav {
+            background: #f0b429;
+            color: #0f1629 !important;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+        .nav-links .btn-nav:hover {
+            background: #f5c85a;
+            color: #0f1629 !important;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #0f1629 0%, #1a2a4a 60%, #2a4a6a 100%);
+            color: white;
+            padding: 100px 0 90px;
+            text-align: center;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(240, 180, 41, 0.15);
+            color: #f0b429;
+            padding: 4px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        .hero h1 span {
+            color: #f0b429;
+        }
+        .hero p {
+            font-size: 19px;
+            opacity: 0.85;
+            max-width: 640px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+        .hero .btn-primary {
+            display: inline-block;
+            background: #f0b429;
+            color: #0f1629;
+            padding: 16px 48px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 17px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            margin-right: 12px;
+        }
+        .hero .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(240, 180, 41, 0.35);
+        }
+        .hero .btn-secondary {
+            display: inline-block;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .hero .btn-secondary:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* ===== TRUST BAR ===== */
+        .trust-bar {
+            background: #f8f9fc;
+            padding: 28px 0;
+            border-bottom: 1px solid #eaeef3;
+        }
+        .trust-bar .container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2a3a5a;
+        }
+        .trust-item .ico {
+            font-size: 22px;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 700;
+            color: #0f1629;
+            margin-bottom: 8px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #6a7a8a;
+            font-size: 17px;
+            margin-bottom: 48px;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products {
+            padding: 80px 0;
+            background: white;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: #f8f9fc;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+        }
+        .product-card .img-box {
+            height: 200px;
+            background: linear-gradient(135deg, #e8ecf2, #d5dce6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #5a7a9a;
+        }
+        .product-card .info {
+            padding: 22px 24px 26px;
+        }
+        .product-card .info h3 {
+            font-size: 19px;
+            color: #0f1629;
+        }
+        .product-card .info p {
+            color: #5a6a7a;
+            font-size: 14px;
+            margin: 8px 0 14px;
+            line-height: 1.7;
+        }
+        .product-card .info .link {
+            color: #1a4a8a;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .product-card .info .link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== WHY US ===== */
+        .why-us {
+            padding: 80px 0;
+            background: #f8f9fc;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 30px;
+        }
+        .why-item {
+            text-align: center;
+            padding: 24px 16px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .why-item .ico {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        .why-item h4 {
+            font-size: 18px;
+            color: #0f1629;
+            margin-bottom: 6px;
+        }
+        .why-item p {
+            color: #6a7a8a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== INQUIRY ===== */
+        .inquiry {
+            padding: 80px 0;
+            background: #0f1629;
+            color: white;
+        }
+        .inquiry .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .inquiry h2 {
+            font-size: 34px;
+            font-weight: 700;
+        }
+        .inquiry h2 span {
+            color: #f0b429;
+        }
+        .inquiry p {
+            opacity: 0.8;
+            line-height: 1.8;
+            margin: 12px 0 20px;
+        }
+        .inquiry .contact-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .inquiry .contact-line .ico {
+            font-size: 18px;
+            width: 30px;
+        }
+        .inquiry .btn-email {
+            display: inline-block;
+            background: #f0b429;
+            color: #0f1629;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 700;
+            margin-top: 16px;
+            transition: transform 0.25s;
+        }
+        .inquiry .btn-email:hover {
+            transform: scale(1.03);
+        }
+        .inquiry .form-box {
+            background: rgba(255,255,255,0.05);
+            border: 2px dashed rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .inquiry .form-box .big {
+            font-size: 52px;
+            margin-bottom: 8px;
+        }
+        .inquiry .form-box p {
+            opacity: 0.5;
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #080e1e;
+            color: rgba(255,255,255,0.5);
+            padding: 40px 0 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 4px;
+        }
+        .footer .brand span {
+            color: #f0b429;
+        }
+        .footer .social {
+            margin: 16px 0;
+        }
+        .footer .social a {
+            display: inline-block;
+            margin: 0 12px;
+            font-size: 22px;
+            color: rgba(255,255,255,0.3);
+            transition: color 0.3s;
+        }
+        .footer .social a:hover {
+            color: white;
+        }
+        .footer .links a {
+            color: rgba(255,255,255,0.35);
+            margin: 0 14px;
+            font-size: 13px;
+        }
+        .footer .links a:hover {
+            color: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+            .hero .btn-primary {
+                display: block;
+                margin: 0 0 12px 0;
+                text-align: center;
+            }
+            .inquiry .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .nav-links a {
+                margin-left: 14px;
+                font-size: 13px;
+            }
+            .nav-links .btn-nav {
+                padding: 6px 16px;
+                font-size: 12px;
+            }
+            .trust-bar .container {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">LITING<span>COMMERCE</span></div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Products</a>
+                <a href="#">About</a>
+                <a href="#" class="btn-nav">📩 Inquiry</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">🌍 Global Supply Chain Partner</div>
+            <h1>Reliable Sourcing,<br><span>Worldwide Delivery</span></h1>
+            <p>Liting Commerce connects you with premium suppliers, certified quality, and seamless logistics across 50+ countries.</p>
+            <div>
+                <a href="#" class="btn-primary">Request a Quote →</a>
+                <a href="#" class="btn-secondary">Browse Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-item"><span class="ico">🏭</span> Factory Direct</div>
+            <div class="trust-item"><span class="ico">✅</span> ISO &amp; CE Certified</div>
+            <div class="trust-item"><span class="ico">📦</span> 50+ Countries Served</div>
+            <div class="trust-item"><span class="ico">💎</span> 100% Quality Guarantee</div>
+        </div>
+    </div>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">🔥 Featured Products</h2>
+            <p class="section-sub">Premium quality · OEM/ODM available · Fast shipping</p>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="img-box">📱</div>
+                    <div class="info">
+                        <h3>Smart Electronics</h3>
+                        <p>High-quality sensors, chips, and connectors for consumer electronics and industrial applications.</p>
+                        <a href="#" class="link">View Details →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="img-box">🧵</div>
+                    <div class="info">
+                        <h3>Textile Fabrics</h3>
+                        <p>Cotton, linen, synthetic, and functional fabrics — eco-friendly, durable, and competitively priced.</p>
+                        <a href="#" class="link">View Details →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="img-box">🔩</div>
+                    <div class="info">
+                        <h3>Industrial Hardware</h3>
+                        <p>Precision machined parts, fasteners, and mold components. Custom orders welcome with quick turnaround.</p>
+                        <a href="#" class="link">View Details →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="img-box">🌿</div>
+                    <div class="info">
+                        <h3>Eco-friendly Materials</h3>
+                        <p>Biodegradable plastics, recycled materials, and sustainable packaging — EU standard compliant.</p>
+                        <a href="#" class="link">View Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Liting Commerce</h2>
+            <p class="section-sub">Your trusted partner for global trade</p>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="ico">🏆</div>
+                    <h4>10+ Years Experience</h4>
+                    <p>Deep expertise in international trade and cross-border supply chains.</p>
+                </div>
+                <div class="why-item">
+                    <div class="ico">🔬</div>
+                    <h4>Strict Quality Control</h4>
+                    <p>Multi-stage inspections from raw materials to finished goods. 99.8% pass rate.</p>
+                </div>
+                <div class="why-item">
+                    <div class="ico">🚢</div>
+                    <h4>Global Logistics</h4>
+                    <p>Sea, air, and express shipping options with real-time tracking.</p>
+                </div>
+                <div class="why-item">
+                    <div class="ico">🤝</div>
+                    <h4>24/7 Support</h4>
+                    <p>Dedicated account managers ready to assist you at every step.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INQUIRY ===== -->
+    <section class="inquiry">
+        <div class="container">
+            <div>
+                <h2>📩 Get a <span>Free Quote</span></h2>
+                <p>Send us your requirements — our team will respond within 24 hours with pricing, samples, and solutions tailored to your needs.</p>
+                <div class="contact-line"><span class="ico">📧</span> ivy@litingcommerce.com</div>
+                <div class="contact-line"><span class="ico">💬</span> WhatsApp: +86 182 0512 4089</div>
+                <div class="contact-line"><span class="ico">🏢</span> Yongshun Road, Choujiang Subdistrict, Yiwu City, Zhejiang, China</div>
+                <a href="mailto:ivy@litingcommerce.com" class="btn-email">📧 Email Us Now</a>
+            </div>
+            <div class="form-box">
+                <div class="big">📋</div>
+                <p>Online inquiry form coming soon</p>
+                <p style="font-size:13px; opacity:0.35;">Please email or WhatsApp us for now</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="brand">LITING<span>COMMERCE</span></div>
+            <div class="social">
+                <a href="#">📘</a>
+                <a href="#">📺</a>
+                <a href="#">🐦</a>
+                <a href="#">📸</a>
+                <a href="#">💼</a>
+            </div>
+            <p style="margin-bottom:6px;">© 2026 <strong style="color:white;">Liting Commerce</strong> All rights reserved.</p>
+            <div class="links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"09ca3c8b2c4345488e1e63ebfb9f6b88","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
